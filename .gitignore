@@ -1,0 +1,291 @@
+# Aptamer Pipeline .gitignore
+# Specifies files and directories to exclude from version control
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================================================
+# IDE and Editor Settings
+# ============================================================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.swp
+*.swo
+*~
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+*.vim
+.vim/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================================================
+# OS-Specific Files
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# ============================================================================
+# Project-Specific (Large Data Files)
+# ============================================================================
+
+# Raw sequencing data (usually large)
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fasta
+*.fasta.gz
+*.fa
+*.fa.gz
+
+# Note: Use Git LFS for large data files
+# See: https://git-lfs.github.com/
+
+# Results and outputs (unless version controlled)
+results/
+output/
+analysis_results/
+.checkpoints/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Large analysis files
+*.ct
+*.ps
+*.svg
+
+# ============================================================================
+# Conda and Virtual Environments
+# ============================================================================
+
+# Conda
+conda-env.yaml
+conda-env.yml
+environment.yml
+
+# Local Python packages
+site-packages/
+
+# ============================================================================
+# Documentation
+# ============================================================================
+
+# Generated documentation
+site/
+docs/_build/
+.sphinx_build/
+
+# ============================================================================
+# Configuration Overrides (Optional - for local testing)
+# ============================================================================
+
+# Local config files (if you want to keep defaults)
+# config.local.yaml
+# .env.local
+
+# ============================================================================
+# Miscellaneous
+# ============================================================================
+
+# Temporary analysis scripts (if different from examples)
+test_*.py
+scratch*.py
+
+# Notes and personal files
+notes.txt
+TODO.txt
+NOTES.md
+
+# Build artifacts
+*.o
+*.a
+*.dylib
+*.so
+*.lib
+*.dll
+*.exe
+
+# ============================================================================
+# NOTES for Contributors
+# ============================================================================
+#
+# Large Data Files:
+# - Raw sequencing data (.fastq, .fasta) should NOT be committed
+# - Use Git LFS for large files if version control is needed
+# - Document expected input file formats in README.md
+#
+# Example Data:
+# - Small example files (< 1 MB) can be stored in examples/example_data/
+# - Use .gitkeep to maintain empty directories
+#
+# Results:
+# - Pipeline output (results/) is typically not version-controlled
+# - Store important results separately or in separate repository
+#
+# Configuration:
+# - config.yaml is version-controlled (provides defaults)
+# - Local overrides can be .gitignored if using config.local.yaml
+#
+# Virtual Environments:
+# - venv/ directory is in .gitignore
+# - Document setup in CONTRIBUTING.md

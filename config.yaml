@@ -1,0 +1,227 @@
+# Aptamer Pipeline Configuration File
+#
+# This configuration file controls all parameters for the aptamer analysis pipeline.
+# Parameters can be overridden via command-line arguments.
+#
+# USAGE:
+#   python -m aptamer_pipeline --config config.yaml --input raw_reads.fastq
+#   python -m aptamer_pipeline --config config.yaml --fwd-primer ATCG --rev-primer CGTA
+#
+# All command-line arguments override config file values.
+
+# ============================================================================
+# SECTION 1: PRIMER EXTRACTION (find_aptamers.py)
+# ============================================================================
+primers:
+  # Forward primer sequence (5' -> 3')
+  forward: "GCACCTATGGTGCGCTCCGT"
+
+  # Reverse primer sequence (5' -> 3')
+  # Note: The script will use reverse complement internally
+  reverse: "AGGCTCCGTCAGTGAGAC"
+
+  # Maximum mismatches allowed in primer matching
+  # Higher = more tolerant of sequencing errors, but slower
+  max_mismatches: 1
+
+# ============================================================================
+# SECTION 2: SEQUENCE FILTERING
+# ============================================================================
+sequence_filtering:
+  # Variable region length constraints (between primers, not including them)
+  min_length: 50      # Minimum bases between primers
+  max_length: 400     # Maximum bases between primers
+
+  # Quality filtering (for FASTQ input)
+  min_quality_score: 0    # Minimum average quality (0 = no filtering)
+
+  # Trim low-quality bases from ends
+  trim_quality: false
+  trim_window: 4
+  trim_threshold: 20
+
+# ============================================================================
+# SECTION 3: ABUNDANCE COUNTING (count_aptamers.py)
+# ============================================================================
+counting:
+  # Minimum sequence length after extraction
+  min_sequence_length: 20
+
+  # Normalize sequences before counting
+  normalize_case: true
+  convert_u_to_t: true
+
+# ============================================================================
+# SECTION 4: SEQUENCE CLUSTERING (cluster_aptamers.py)
+# ============================================================================
+clustering:
+  # Edit distance (Hamming distance) threshold
+  # Sequences within this distance of cluster representative are grouped
+  max_edit_distance: 2
+
+  # Filter sequences before clustering (removes low-abundance sequences)
+  min_reads_filter: 0
+
+  # Maximum number of clusters to create
+  max_clusters: 999999999  # Unlimited by default
+
+  # Clustering algorithm parameters
+  algorithm: "greedy"    # Currently only 'greedy' is implemented
+  sort_by_abundance: true  # Process high-abundance sequences first
+
+# ============================================================================
+# SECTION 5: STRUCTURE FOLDING (fold_full_dataset.py)
+# ============================================================================
+folding:
+  # Temperature for folding predictions (°C)
+  temperature: 37.0
+
+  # Which solver to use
+  # Options: viennarna (preferred), unafold, rnafold
+  solver: "viennarna"
+
+  # DNA vs RNA parameters
+  molecule_type: "DNA"  # DNA or RNA
+  dna_parameters: "Mathews2004"  # Mathews2004 or Mathews1999
+
+  # Output options
+  output_format: "dot_bracket"  # dot_bracket or ct_format
+  include_energy: true
+
+# ============================================================================
+# SECTION 6: STRUCTURE ANALYSIS (analyze_rna_structure_withrules.py)
+# ============================================================================
+structure_analysis:
+  # Sampling options when processing large datasets
+  sampling:
+    enabled: false
+    method: "random"      # random or top (most abundant)
+    max_sequences: 10000  # Limit sequences to analyze
+    random_seed: 42
+
+  # Which structural elements to analyze
+  analyze_hairpins: true
+  analyze_junctions: true
+  analyze_bulges: true
+  analyze_helices: true
+
+  # Visualization options
+  generate_plots: true
+  plot_dpi: 150
+  plot_style: "seaborn"
+  color_scheme: "viridis"
+
+# ============================================================================
+# SECTION 7: OUTPUT CONFIGURATION
+# ============================================================================
+output:
+  # Output directory structure
+  base_directory: "results"
+
+  # Naming convention for result folders
+  # Format: {project_name}_{selection_type}_{round_number}
+  # Example: "Protein_1_Selex_Round_3"
+  naming_format:
+    project_name: "Project_1"
+    selection_type: "SELEX"
+    round_number: 1
+
+  # Create subdirectories for each analysis step
+  use_step_directories: true
+
+  # Subdirectory names for each step
+  step_directories:
+    extraction: "1_reads_found"
+    counting: "2_count"
+    clustering: "3_cluster"
+    structures: "4_structures"
+    analysis: "5_analysis"
+    visualization: "6_visualization"
+
+  # File naming conventions
+  filenames:
+    amplicons: "reads_found.fasta"
+    counted: "count.fasta"
+    clustered: "cluster.fasta"
+    folded: "folded.fasta"
+    analysis_summary: "summary_report.txt"
+
+# ============================================================================
+# SECTION 8: LOGGING AND VERBOSITY
+# ============================================================================
+logging:
+  # Logging level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # Log to file
+  log_to_file: true
+  log_directory: "logs"
+
+  # Print progress to stdout
+  show_progress: true
+  progress_interval: 1000  # Report every N sequences
+
+  # Save run metadata
+  save_metadata: true
+  metadata_format: "json"
+
+# ============================================================================
+# SECTION 9: PERFORMANCE OPTIONS
+# ============================================================================
+performance:
+  # Number of CPU threads to use
+  # 0 = use all available cores
+  num_threads: 0
+
+  # Batch processing size (for memory-intensive operations)
+  batch_size: 10000
+
+  # Enable progress bars (requires tqdm)
+  use_progress_bars: true
+
+  # Memory management
+  max_memory_gb: 0  # 0 = unlimited
+
+# ============================================================================
+# SECTION 10: INPUT/OUTPUT FILES
+# ============================================================================
+files:
+  # Input file(s)
+  input_files: []  # Specify via --input command-line argument
+
+  # Input file format
+  input_format: "auto"  # auto, fastq, or fasta
+
+  # Output file paths
+  output_amplicons: "amplicons.fasta"
+  output_counted: "counted.fasta"
+  output_clustered: "clustered.fasta"
+  output_structures: "folded.fasta"
+
+# ============================================================================
+# SECTION 11: ADVANCED OPTIONS
+# ============================================================================
+advanced:
+  # Keep intermediate files
+  keep_intermediates: true
+
+  # Verify data integrity at each step
+  verify_integrity: true
+
+  # Resume from checkpoint
+  resume_from_checkpoint: false
+  checkpoint_directory: ".checkpoints"
+
+  # Custom parameter sets (for complex pipelines)
+  # Can be invoked with --preset flag
+  presets:
+    strict:
+      primers:
+        max_mismatches: 0
+      clustering:
+        max_edit_distance: 1
+    lenient:
+      primers:
+        max_mismatches: 2
+      clustering:
+        max_edit_distance: 3
